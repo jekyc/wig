@@ -439,8 +439,8 @@ class LinkExtractor(HTMLParser):
 	Only checks for img, script, and link tags
 	"""
 
-	def __init__(self, strict):
-		super().__init__(strict=strict)
+	def __init__(self):
+		super().__init__()
 		self.results = set()
 
 	def get_results(self):
@@ -499,7 +499,7 @@ class DiscoverMore(object):
 	def run(self):
 		self.printer.print_debug_line('Detecting links ...', 1)
 		resources = set()
-		parser = LinkExtractor(strict=False)
+		parser = LinkExtractor()
 
 		for req in self.cache.get_responses():
 			# skip pages that do not set 'content-type'
