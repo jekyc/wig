@@ -10,9 +10,7 @@ from html.parser import HTMLParser
 
 class HTMLStripper(HTMLParser):
 	def __init__(self):
-		self.reset()
-		self.strict = False
-		self.convert_charrefs = True
+		super().__init__(convert_charrefs=True)
 		self.tagtext = []
 	def handle_data(self, d):
 		self.tagtext.append(d)
