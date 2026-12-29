@@ -267,7 +267,7 @@ class Wig(object):
 
 	def reset(self):
 		self.data['results'] = Results(self.options)
-		self.data['cache'] = Cache()
+		self.data['cache'].clear()
 
 	def run(self):
 		if self.options['urls'] is not None:
