@@ -125,6 +125,11 @@ class Cache(queue.Queue):
 		self.cache_name = self.host.replace('/', '').replace(':', '..') + '_-_' + self.now + '.cache'
 
 
+	def clear(self):
+		with self.mutex:
+			self.queue.clear()
+
+
 	def get_num_urls(self):
 		return len(set([self.queue[key].id for key in self.queue]))
 
